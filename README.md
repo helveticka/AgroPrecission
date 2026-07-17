@@ -1,75 +1,36 @@
-# AgroPrecision - Guía Rápida
+# Laboratori de Projectes de Software - 21782
 
-# Back
-## Requisitos
-- Docker Desktop
-- Python 3.11+
+## Content
+This repository contains **AgroPrecision**, a precision-agriculture platform developed for the Laboratori de Projectes subject. It is split into two directories, a backend and a frontend.
 
-## 1. Base de Datos (Docker) y API FastAPI
+### back: API and IoT simulator
+The backend is a FastAPI application backed by PostgreSQL (SQLAlchemy, JWT authentication with python-jose and passlib), containerised with Docker Compose. It models the domain of a precision-farming operation — farms, plots, cells, sensors and measurements, together with crop types, crop cycles and manual records — and exposes it as a versioned REST API. It also ships an IoT simulator that creates sensors and streams automatic measurements to the API.
 
 ```bash
-docker compose up -d
+cd back
+cp .env.example .env          # fill in the values
+docker compose up -d          # starts PostgreSQL + the FastAPI API
 ```
 
-Esto levanta automáticamente:
-
-- Base de datos PostgreSQL
-- API FastAPI
-
-Verificar que está corriendo:
-```bash
-docker ps
-```
-
-Deberías ver contenedores como:
-
-- agroprecision-db
-- agroprecision-api
-
-**URLs:**
-- Swagger UI: http://localhost:8000/docs
-- Health check: http://localhost:8000/health/live
-
-### Nota sobre FastAPI
-
-La API ya no se ejecuta manualmente con uvicorn.
-Se inicia automáticamente al levantar Docker.
-
-## 3. Simulador IoT
-
-> ⚠️ Requiere la API corriendo
+Swagger UI at `http://localhost:8000/docs`, health check at `http://localhost:8000/health/live`. Optionally, run the IoT simulator (API must be running):
 
 ```bash
-# Primera vez: crear datos de prueba
 python scripts/setup_test_data.py
-
-# Ejecutar simulador
 python scripts/iot_simulator/main.py
 ```
 
-### Funciones del simulador
-| Opción | Descripción |
-|--------|-------------|
-| 1 | Ver sensores disponibles |
-| 2 | Iniciar simulador (envía mediciones automáticas) |
-| 3 | Detener simulador |
-| 4 | Ver simuladores activos |
-| 5 | Configuración |
-| 6 | Crear sensor e iniciar (crea granja + parcela + casilla + sensor) |
-| 7 | Salir |
+### front: web client
+The frontend is a progressive web app (PWA) built with React, TypeScript and Vite, styled with Tailwind CSS and component libraries (shadcn/ui, Material UI). It consumes the backend API to browse farms, plots and sensor readings, with charts and client-side routing. The initial UI was scaffolded with Figma Make; see `front/ATTRIBUTIONS.md` for third-party components and assets.
 
-## Endpoints backend actualizados
+```bash
+cd front
+npm install
+npm run dev
+```
 
-- `GET /api/v1/parcelas` ahora devuelve también:
-  - `creado_en`
-  - `sensores_count`
-  - `tipo_cultivo_nombre`
-- `POST /api/v1/parcelas` acepta `tipo_cultivo_id` (opcional)
-- `GET /api/v1/sensores` acepta filtro `parcela_id` (además de `casilla_id`)
+## Author
+Developed by [Harpo Joan](https://github.com/helveticka) [Bernat Parera](bernaatparera), [Otto Vásquez](ovasquezz), [Josep Oliver](ElPepe00) & [Marc Ferrer](Kow13)
 
-## Variables de Entorno
-
-Ver archivo `.env` para configurar:
-- Puertos de BD y API
-- Credenciales de PostgreSQL
-- JWT secrets
+## License
+This repository is licensed under a Creative Commons Attribution-NonCommercial 4.0 International License.
+Copyright (c) 2026 Harpo Joan, Bernat Parera, Otto Vásquez, Josep Oliver & Marc Ferrer

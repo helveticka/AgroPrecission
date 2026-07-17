@@ -1,0 +1,15 @@
+cff-version: 1.2.0
+authors:
+- family-names: "Joan"
+  given-names: "Harpo"
+- family-names: "Parera"
+  given-names: "Bernat"
+- family-names: "Vásquez"
+  given-names: "Otto"
+- family-names: "Oliver"
+  given-names: "Josep"
+- family-names: "Ferrer"
+  given-names: "Marc"
+title: "Pràctica de Laboratori de Projectes de Software"
+date-released: "2026"
+url: "https://github.com/helveticka/laboratori-projectes"
